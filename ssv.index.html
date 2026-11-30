@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>腾讯公益迭代 Demo · 完整四栏版</title>
+  <style>
+    :root {
+      --red: #E84E4E;
+      --red-soft: #FDF1F1;
+      --bg: #F6F7F9;
+      --white: #FFFFFF;
+      --text-1: #1F2329;
+      --text-2: #646A73;
+      --text-3: #8F959E;
+      --line: rgba(0, 0, 0, 0.06);
+      --green: #07C160;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      background: #EBEEF3;
+      color: var(--text-1);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    /* 外部极简场景切换器 */
+    .switcher {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #E0E4EB;
+      padding: 4px;
+      border-radius: 24px;
+    }
+
+    .sw-btn {
+      border: none;
+      background: transparent;
+      color: #555C68;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sw-btn.active {
+      background: #FFFFFF;
+      color: var(--text-1);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    /* 手机容器 */
+    .phone {
+      width: 390px;
+      height: 810px;
+      max-height: 90vh;
+      background: var(--bg);
+      border-radius: 42px;
+      border: 9px solid #FFFFFF;
+      box-shadow: 0 20px 50px rgba(31, 35, 41, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 430px) {
+      body { padding: 0; background: var(--bg); }
+      .switcher { display: none; }
+      .phone { width: 100vw; height: 100vh; max-height: 100vh; border: none; border-radius: 0; box-shadow: none; }
+    }
+
+    /* 顶部栏 */
+    .status-bar {
+      height: 42px;
+      padding: 12px 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .nav-bar {
+      height: 44px;
+      padding: 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .capsule {
+      display: flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(0,0,0,0.08);
+      gap: 10px;
+    }
+    .capsule-line { width: 1px; height: 13px; background: rgba(0,0,0,0.14); }
+
+    /* 页面容器 */
+    .scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 76px;
+      scrollbar-width: none;
+    }
+    .scroll-area::-webkit-scrollbar { display: none; }
+
+    .page { display: none; min-height: 100%; }
+    .page.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ========== 1. 腾讯公益首页 ========== */
+    .home-top {
+      background: linear-gradient(180deg, #F8DFDF 0%, #FBF0F0 65%, var(--bg) 100%);
+      padding: 6px 16px 14px;
+    }
+
+    .mascot-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .speech-bubble {
+      background: #FFFFFF;
+      padding: 8px 13px;
+      border-radius: 16px;
+      font-size: 12.5px;
+      color: #5C2828;
+      font-weight: 500;
+      box-shadow: 0 2px 10px rgba(232, 78, 78, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.4;
+    }
+
+    .search-bar {
+      background: #FFFFFF;
+      border-radius: 20px;
+      height: 38px;
+      padding: 0 6px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .search-placeholder { font-size: 13px; color: var(--text-3); display: flex; align-items: center; gap: 6px; }
+    .search-btn {
+      background: var(--red-soft);
+      color: var(--red);
+      border: none;
+      border-radius: 15px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hub-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1.15fr 1px 0.85fr;
+      gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+    }
+    .hub-divider { background: #F0F1F4; }
+    .hub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .hub-head span.arrow {
+      width: 18px; height: 18px; border-radius: 50%; background: var(--red-soft);
+      color: var(--red); display: inline-flex; align-items: center; justify-content: center; font-size: 11px;
+    }
+
+    .dynamic-slot {
+      background: #FFF9F9;
+      border: 1px solid #FADADA;
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .dynamic-slot-tag { font-size: 10px; color: var(--red); font-weight: 600; margin-bottom: 3px; }
+    .dynamic-slot-title { font-size: 12px; font-weight: 600; color: var(--text-1); line-height: 1.35; }
+    .dynamic-slot-sub { font-size: 10px; color: var(--text-3); margin-top: 3px; }
+
+    .support-icons {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 6px;
+    }
+    .support-item { text-align: center; font-size: 11px; color: var(--text-2); cursor: pointer; }
+    .support-icon-box {
+      width: 38px; height: 38px; border-radius: 12px; background: var(--red-soft);
+      margin: 0 auto 6px; display: flex; align-items: center; justify-content: center;
+    }
+
+    .rec-section { padding: 4px 16px 20px; }
+    .rec-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .proj-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      transition: transform 0.15s;
+    }
+    .proj-card:active { transform: scale(0.98); }
+    .proj-cover {
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .proj-body { padding: 10px; }
+    .proj-name { font-size: 13px; font-weight: 600; margin-bottom: 6px; line-height: 1.35; }
+    .proj-meta { font-size: 11px; color: var(--text-3); }
+    .proj-tag {
+      display: inline-block; font-size: 10px; color: var(--red); background: var(--red-soft);
+      padding: 2px 6px; border-radius: 4px;
+    }
+
+    /* ========== 2. 日行一善 ========== */
+    .good-top {
+      background: linear-gradient(180deg, #F8DFDF 0%, var(--bg) 100%);
+      padding: 6px 16px 14px;
+    }
+
+    .streak-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .streak-text { font-size: 14px; font-weight: 600; color: #4A2323; }
+    .flower-chip {
+      background: #FFFFFF;
+      padding: 5px 11px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .cal-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      margin-bottom: 12px;
+    }
+    .cal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .cal-month { font-size: 14px; font-weight: 700; }
+
+    .letter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 11px;
+      background: #F4F5F7;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .letter-pill.unread {
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .cal-week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-cell {
+      padding: 6px 0;
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--text-2);
+      background: #F8F9FA;
+    }
+    .cal-cell small { display: block; font-size: 10px; color: var(--text-3); margin-bottom: 2px; }
+    .cal-cell.done { background: var(--red-soft); color: var(--red); font-weight: 600; }
+    .cal-cell.today { background: var(--red); color: #FFFFFF; font-weight: 700; }
+    .cal-cell.today small { color: rgba(255,255,255,0.8); }
+
+    .topic-row {
+      display: flex;
+      gap: 8px;
+      padding: 0 16px 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .topic-row::-webkit-scrollbar { display: none; }
+    .t-pill {
+      flex-shrink: 0;
+      border: 1px solid #E5E7EB;
+      background: #FFFFFF;
+      color: var(--text-2);
+      font-size: 12px;
+      padding: 6px 13px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+    .t-pill.active {
+      background: #1F2329;
+      color: #FFFFFF;
+      border-color: #1F2329;
+      font-weight: 500;
+    }
+
+    .task-box {
+      margin: 0 16px 16px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 6px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .featured-task {
+      margin: 0 16px 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: 0 2px 12px rgba(232, 78, 78, 0.06);
+      border: 1px solid #FAD9D9;
+    }
+    .f-label {
+      font-size: 11px;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .f-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
+    .f-desc { font-size: 12px; color: var(--text-2); line-height: 1.55; margin-bottom: 10px; }
+    .device-chip {
+      background: #F7F8FA;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .btn-row { display: flex; gap: 8px; }
+    .btn-main {
+      flex: 1;
+      background: var(--red);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 20px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-main.done { background: #E9F7EF; color: #0A8F4A; cursor: default; }
+    .btn-sub {
+      background: #FFFFFF;
+      color: var(--text-2);
+      border: 1px solid #E2E4E9;
+      border-radius: 20px;
+      padding: 9px 14px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .t-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 12px;
+    }
+    .t-row:last-child { border-bottom: none; }
+    .t-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--red-soft);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .t-body { flex: 1; }
+    .t-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .t-sub { font-size: 12px; color: var(--text-3); line-height: 1.4; }
+    .t-action {
+      border: none;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .t-action.done { background: #F2F3F5; color: var(--text-3); }
+
+    /* ========== 3. 花园 ========== */
+    .garden-scene {
+      position: relative;
+      height: 100%;
+      min-height: 640px;
+      background: linear-gradient(180deg, #DDF0DB 0%, #EAF6E6 50%, #F3F8ED 100%);
+      overflow: hidden;
+    }
+
+    .garden-hud {
+      position: absolute;
+      top: 12px; left: 16px; right: 16px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 5;
+    }
+
+    .hud-pill {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(6px);
+      padding: 6px 12px;
+      border-radius: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2C4A32;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .mailbox-hotspot {
+      position: absolute;
+      top: 325px; right: 34px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 18px rgba(34, 68, 42, 0.14);
+      cursor: pointer;
+      z-index: 6;
+    }
+    .mailbox-text { font-size: 12px; font-weight: 600; color: var(--text-1); }
+    .mailbox-sub { font-size: 10px; color: var(--text-3); }
+    .dot-pulse {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--red);
+      display: none; box-shadow: 0 0 0 3px rgba(232, 78, 78, 0.22);
+    }
+    .dot-pulse.show { display: block; }
+
+    .garden-dock {
+      position: absolute;
+      bottom: 22px; left: 16px; right: 16px;
+      display: flex; justify-content: center; gap: 18px; z-index: 6;
+    }
+    .dock-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+    .dock-circle {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .dock-label { font-size: 11px; color: #2D4A34; font-weight: 600; }
+
+    /* ========== 4. 我的（还原参考截图） ========== */
+    .mine-top {
+      background: linear-gradient(180deg, #F6CECE 0%, #F9DFDF 75%, var(--bg) 100%);
+      padding: 8px 16px 14px;
+      position: relative;
+    }
+
+    .mine-profile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .mine-user {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mine-ava {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: #FFF0F3;
+      border: 2.5px solid #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(232, 78, 78, 0.1);
+      overflow: hidden;
+    }
+
+    .mine-name { font-size: 19px; font-weight: 700; color: #2A1616; margin-bottom: 6px; }
+
+    .mine-tags { display: flex; gap: 6px; }
+    .mine-tag {
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 11px;
+      color: #7D5555;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .mine-mail-btn {
+      position: relative;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .mine-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mine-stat-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      cursor: pointer;
+    }
+
+    .ms-label { font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+    .ms-val { font-size: 18px; font-weight: 700; color: var(--text-1); }
+    .ms-val small { font-size: 11px; font-weight: 400; color: var(--text-2); margin-left: 2px; }
+    .ms-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .mine-menu {
+      margin: 0 16px 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 2px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+
+    .mine-menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+      color: var(--text-1);
+      cursor: pointer;
+    }
+    .mine-menu-row:last-child { border-bottom: none; }
+    .mine-menu-left { display: flex; align-items: center; gap: 12px; }
+    .mine-menu-right { display: flex; align-items: center; gap: 6px; color: var(--text-3); font-size: 14px; }
+
+    .medal-mini {
+      width: 24px; height: 24px; border-radius: 6px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: #fff;
+    }
+
+    /* ========== 5. 微信运动排行榜（仅最右端爱心变小红花） ========== */
+    .werun-banner {
+      height: 160px;
+      background: linear-gradient(180deg, #2C3E50 0%, #3E5368 100%);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .werun-mine {
+      background: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 8px solid #F2F2F2;
+    }
+
+    .werun-row {
+      background: #FFFFFF;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #F0F0F0;
+    }
+
+    .wr-rank { width: 18px; font-size: 14px; color: var(--text-2); text-align: center; font-weight: 500; }
+    .wr-ava {
+      width: 38px; height: 38px; border-radius: 6px; color: #fff;
+      font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .wr-mid { flex: 1; min-width: 0; }
+    .wr-name { font-size: 15px; color: var(--text-1); }
+    .wr-steps { font-size: 18px; font-weight: 500; color: var(--green); margin-right: 10px; }
+    .wr-steps.low { color: #F59F00; }
+
+    .wr-right-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 28px;
+      cursor: pointer;
+    }
+    .wr-count { font-size: 10px; color: var(--text-3); }
+
+    /* 底部四栏 TabBar */
+    .tabbar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 64px;
+      background: rgba(255,255,255,0.97);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding-bottom: 6px;
+      z-index: 20;
+    }
+    .tab {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; color: var(--text-2); cursor: pointer; position: relative; padding: 4px 12px;
+    }
+    .tab.active { color: var(--red); font-weight: 600; }
+    .tab-dot {
+      position: absolute; top: 3px; right: 8px; width: 7px; height: 7px;
+      background: var(--red); border-radius: 50%; display: none;
+    }
+    .tab-dot.show { display: block; }
+
+    /* 弹窗 */
+    .modal-mask {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.48);
+      z-index: 50; display: none; align-items: flex-end;
+    }
+    .modal-mask.show { display: flex; }
+    .modal-box {
+      width: 100%; max-height: 86%; background: #FFFFFF;
+      border-radius: 20px 20px 0 0; padding: 20px 18px 26px; overflow-y: auto;
+      animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); } to { transform: translateY(0); } }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-h { font-size: 16px; font-weight: 700; }
+    .close-x {
+      width: 28px; height: 28px; border-radius: 50%; border: none;
+      background: #F4F5F7; color: var(--text-2); font-size: 14px; cursor: pointer;
+    }
+
+    .typo-chip {
+      background: #FFE5E5; color: #D92D20; border-bottom: 1.5px dashed #D92D20;
+      padding: 1px 5px; border-radius: 4px; cursor: pointer; font-weight: 600;
+    }
+    .typo-chip.ok { background: #E9F7EF; color: #0A8F4A; border-bottom-style: solid; border-color: #0A8F4A; }
+
+    .toast {
+      position: absolute; top: 96px; left: 50%; transform: translateX(-50%);
+      background: rgba(31, 35, 41, 0.85); color: #fff; font-size: 12px;
+      padding: 8px 16px; border-radius: 20px; z-index: 80; display: none; white-space: nowrap;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- 极简场景切换 -->
+  <div class="switcher">
+    <button class="sw-btn active" id="sw-app" onclick="enterMiniProgram()">腾讯公益小程序</button>
+    <button class="sw-btn" id="sw-werun" onclick="enterWeRun()">微信运动排行榜</button>
+    <button class="sw-btn" onclick="location.reload()">重置</button>
+  </div>
+
+  <div class="phone">
+    <div class="toast" id="toast"></div>
+
+    <div class="status-bar" id="status-bar" style="background:#F8DFDF;">
+      <span>10:53</span>
+      <span style="font-size:12px;">5G &nbsp; 88%</span>
+    </div>
+
+    <div class="nav-bar" id="nav-bar" style="background:#F8DFDF;">
+      <div class="nav-left" id="nav-title"><span>腾讯公益</span></div>
+      <div class="capsule" id="capsule">
+        <span style="font-size:13px; letter-spacing:1px;">•••</span>
+        <div class="capsule-line"></div>
+        <span style="font-size:13px;">⊙</span>
+      </div>
+    </div>
+
+    <div class="scroll-area" id="scroll-area">
+
+      <!-- ============ 1. 腾讯公益首页 ============ -->
+      <div class="page active" id="page-home">
+        <div class="home-top">
+          <div class="mascot-row">
+            <svg width="46" height="46" viewBox="0 0 60 60">
+              <circle cx="30" cy="14" r="10" fill="#E84E4E"/><circle cx="44" cy="23" r="10" fill="#E84E4E"/>
+              <circle cx="40" cy="40" r="10" fill="#E84E4E"/><circle cx="20" cy="40" r="10" fill="#E84E4E"/>
+              <circle cx="16" cy="23" r="10" fill="#E84E4E"/><circle cx="30" cy="29" r="11" fill="#FFFDFD"/>
+              <circle cx="26" cy="28" r="1.6" fill="#333"/><circle cx="34" cy="28" r="1.6" fill="#333"/>
+              <path d="M27 32 Q30 35 33 32" stroke="#E84E4E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="speech-bubble">
+              <span>捐1元，或花3分钟帮个忙，都能戴上小红花</span>
+            </div>
+          </div>
+
+          <div class="search-bar">
+            <div class="search-placeholder">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8F959E" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span>搜索感兴趣的公益项目</span>
+            </div>
+            <button class="search-btn">搜索</button>
+          </div>
+
+          <div class="hub-card">
+            <div>
+              <div class="hub-head" onclick="switchTab('daily')">
+                <span>日行一善</span>
+                <span class="arrow">›</span>
+              </div>
+              <div class="dynamic-slot" onclick="switchTab('daily')">
+                <div class="dynamic-slot-tag">眼下急需 · 约2分钟</div>
+                <div class="dynamic-slot-title">帮社区手机课补一张设置截图</div>
+                <div class="dynamic-slot-sub">识别到你正在用 iPhone 15 Pro ›</div>
+              </div>
+            </div>
+
+            <div class="hub-divider"></div>
+
+            <div>
+              <div class="hub-head" style="cursor:default;"><span>长期支持</span></div>
+              <div class="support-icons">
+                <div class="support-item" onclick="toast('长期月捐项目列表')">
+                  <div class="support-icon-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E84E4E" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  </div>
+                  <span>月捐</span>
+                </div>
+                <div class="support-item" onclick="toast('一对一结对帮扶')">
+                  <div class="support-icon-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E84E4E" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                  </div>
+                  <span>一对一</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-section">
+          <div class="rec-title">为你推荐</div>
+          <div class="rec-grid">
+            <div class="proj-card" onclick="openProjectDetail('elder')">
+              <div class="proj-cover" style="background:linear-gradient(135deg,#F3E7E3,#E8D5CF);">
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                  <rect x="18" y="8" width="28" height="48" rx="6" fill="#fff" stroke="#A67B6B" stroke-width="2"/>
+                  <line x1="25" y1="22" x2="39" y2="22" stroke="#E84E4E" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="25" y1="30" x2="35" y2="30" stroke="#C5B0A8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="proj-body">
+                <div class="proj-name">银龄手机课堂计划</div>
+                <span class="proj-tag">可花2分钟帮小忙</span>
+              </div>
+            </div>
+
+            <div class="proj-card" onclick="openProjectDetail('blind')">
+              <div class="proj-cover" style="background:linear-gradient(135deg,#E6EEF8,#D6E3F3);">
+                <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                  <path d="M12 18c8-3 16 0 20 4 4-4 12-7 20-4v28c-8-3-16 0-20 4-4-4-12-7-20-4V18z" fill="#fff" stroke="#6B8BAE" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="proj-body">
+                <div class="proj-name">视障儿童有声阅读</div>
+                <span class="proj-tag">可花1分钟校对</span>
+              </div>
+            </div>
+
+            <div class="proj-card" onclick="openProjectDetail('girls')">
+              <div class="proj-cover" style="background:linear-gradient(135deg,#FBEAE9,#F4D5D3);">
+                <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="24" r="12" fill="#fff" stroke="#D97875" stroke-width="2"/>
+                  <path d="M16 52c0-9 7-14 16-14s16 5 16 14" stroke="#D97875" stroke-width="2" fill="#fff"/>
+                </svg>
+              </div>
+              <div class="proj-body">
+                <div class="proj-name">送乡村女童生理用品</div>
+                <div class="proj-meta">88.1% · 还差8元</div>
+              </div>
+            </div>
+
+            <div class="proj-card" onclick="openProjectDetail('cats')">
+              <div class="proj-cover" style="background:linear-gradient(135deg,#ECEFE9,#DCE3D7);">
+                <svg width="50" height="50" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="34" r="14" fill="#fff" stroke="#6D8265" stroke-width="2"/>
+                  <path d="M21 24l-3-9 9 4M43 24l3-9-9 4" stroke="#6D8265" stroke-width="2" fill="#fff"/>
+                </svg>
+              </div>
+              <div class="proj-body">
+                <div class="proj-name">每3元让流浪猫狗吃饱</div>
+                <div class="proj-meta">为救助基地提供口粮</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 2. 日行一善 ============ -->
+      <div class="page" id="page-daily">
+        <div class="good-top">
+          <div class="streak-line">
+            <span class="streak-text">momo，已累计做好事 <span id="streak-num">3</span> 天</span>
+            <div class="flower-chip" onclick="openShopModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="6" r="4" fill="#E84E4E"/><circle cx="18" cy="10" r="4" fill="#E84E4E"/><circle cx="16" cy="17" r="4" fill="#E84E4E"/><circle cx="8" cy="17" r="4" fill="#E84E4E"/><circle cx="6" cy="10" r="4" fill="#E84E4E"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+              <span id="flower-num">2</span>
+            </div>
+          </div>
+
+          <div class="cal-card">
+            <div class="cal-top">
+              <span class="cal-month">2026.11</span>
+              <div class="letter-pill" id="cal-letter-btn" onclick="openLetterModal()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span id="cal-letter-text">暂无新回信</span>
+              </div>
+            </div>
+            <div class="cal-week">
+              <div class="cal-cell done"><small>一</small>30</div>
+              <div class="cal-cell done"><small>二</small>01</div>
+              <div class="cal-cell done"><small>三</small>02</div>
+              <div class="cal-cell today"><small>四</small>03</div>
+              <div class="cal-cell"><small>五</small>04</div>
+              <div class="cal-cell"><small>六</small>05</div>
+              <div class="cal-cell"><small>日</small>06</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-row">
+          <button class="t-pill active" onclick="filterTopic('all', this)">全部</button>
+          <button class="t-pill" onclick="filterTopic('elder', this)">银龄关怀</button>
+          <button class="t-pill" onclick="filterTopic('blind', this)">视障阅读</button>
+          <button class="t-pill" onclick="filterTopic('eco', this)">自然与儿童</button>
+        </div>
+
+        <div class="featured-task" data-topic="elder">
+          <div class="f-label">
+            <span>银龄社区服务中心 · 约2分钟</span>
+            <span>已有 2/3 人核验</span>
+          </div>
+          <div class="f-title">帮社区手机课补一张“调大系统字体”的设置截图</div>
+          <div class="f-desc">
+            中心下周教长辈调大手机字体，老师手里只有两台手机，还缺你手中这款机型的设置截图。不用开声音。
+          </div>
+          <div class="device-chip">
+            <span>你正在使用：<strong>iPhone 15 Pro (iOS 18)</strong></span>
+            <span style="color:var(--red); font-weight:600;">正好匹配</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn-main" id="btn-shot" onclick="openScreenshotModal()">我用的就是这款</button>
+            <button class="btn-sub" onclick="openRelayModal()">看看别的忙 / 群接力</button>
+          </div>
+        </div>
+
+        <div class="task-box">
+          <div class="t-row" data-topic="blind">
+            <div class="t-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E84E4E" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
+            <div class="t-body">
+              <div class="t-title">视障阅读错字校对</div>
+              <div class="t-sub">对照扫描原稿片段，修正2处AI识别错字（约1分钟）</div>
+            </div>
+            <button class="t-action" id="btn-ocr" onclick="openOcrModal()">去校对</button>
+          </div>
+
+          <div class="t-row" data-topic="eco">
+            <div class="t-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E84E4E" stroke-width="2"><path d="M13 4v6l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+            </div>
+            <div class="t-body">
+              <div class="t-title">运动捐步</div>
+              <div class="t-sub">今日 8,420 步 · 捐出即可在微信运动排行榜亮起小红花</div>
+            </div>
+            <button class="t-action" id="btn-step" onclick="donateSteps()">去捐步</button>
+          </div>
+
+          <div class="t-row" data-topic="eco">
+            <div class="t-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E84E4E" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+            </div>
+            <div class="t-body">
+              <div class="t-title">野生动物影像标注</div>
+              <div class="t-sub">帮红外相机巡护员识别1张夜间山林抓拍（约30秒）</div>
+            </div>
+            <button class="t-action" id="btn-wild" onclick="openWildlifeModal()">去标记</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 3. 花园 ============ -->
+      <div class="page" id="page-garden">
+        <div class="garden-scene">
+          <div class="garden-hud">
+            <div class="hud-pill" onclick="openShopModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="6" r="4" fill="#E84E4E"/><circle cx="18" cy="10" r="4" fill="#E84E4E"/><circle cx="16" cy="17" r="4" fill="#E84E4E"/><circle cx="8" cy="17" r="4" fill="#E84E4E"/><circle cx="6" cy="10" r="4" fill="#E84E4E"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+              <span id="flower-garden">2</span>
+              <span style="font-weight:400; color:#5A7860;">花花小铺</span>
+            </div>
+            <div class="hud-pill" onclick="toast('点击爱心餐可陪小猫为儿童配餐')">
+              <span>爱心餐 · 0份</span>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 390 620" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="display:block;">
+            <ellipse cx="195" cy="480" rx="280" ry="150" fill="#D2E8CE"/>
+            <path d="M0 320 Q130 280 230 340 T390 310 L390 620 L0 620 Z" fill="#CAE4C5"/>
+            <path d="M220 260 Q140 350 180 480 T240 620" stroke="#EFECE4" stroke-width="58" fill="none" stroke-linecap="round"/>
+
+            <ellipse cx="105" cy="215" rx="64" ry="30" fill="#BCE3E8" stroke="#A6D4DB" stroke-width="4"/>
+            <ellipse cx="95" cy="215" rx="10" ry="5" fill="#F27D52"/>
+            <ellipse cx="128" cy="205" rx="14" ry="6" fill="#9FD3A4"/>
+
+            <g transform="translate(215, 145)">
+              <rect x="18" y="65" width="108" height="82" rx="10" fill="#D5B895"/>
+              <path d="M4 72 L72 20 L140 72 Z" fill="#82B76A" stroke="#6FA358" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="46" y="92" width="44" height="55" rx="22" fill="#8C6D4F"/>
+              <circle cx="72" cy="52" r="12" fill="#FFF8E8" stroke="#8C6D4F" stroke-width="3"/>
+              <rect x="34" y="8" width="76" height="22" rx="6" fill="#C49E72"/>
+              <text x="72" y="23" font-size="11" font-weight="bold" fill="#4B3621" text-anchor="middle">花花小铺</text>
+            </g>
+
+            <ellipse cx="165" cy="435" rx="88" ry="44" fill="#DCEDC8" stroke="#B7D99C" stroke-width="3"/>
+            <path d="M165 445 L165 415" stroke="#5E9C4B" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="155" cy="432" rx="10" ry="5" transform="rotate(-25 155 432)" fill="#77B862"/>
+            <ellipse cx="175" cy="432" rx="10" ry="5" transform="rotate(25 175 432)" fill="#77B862"/>
+            <circle cx="165" cy="408" r="8" fill="#E84E4E"/>
+            <circle cx="165" cy="408" r="3" fill="#FFF"/>
+
+            <g transform="translate(250, 265)">
+              <rect x="12" y="34" width="16" height="18" rx="6" fill="#4B89DC"/>
+              <circle cx="20" cy="20" r="14" fill="#E84E4E"/>
+              <circle cx="20" cy="20" r="8" fill="#FFF"/>
+              <circle cx="17.5" cy="19.5" r="1.2" fill="#333"/><circle cx="22.5" cy="19.5" r="1.2" fill="#333"/>
+              <path d="M18 22.5 Q20 24.5 22 22.5" stroke="#E84E4E" stroke-width="1.2" fill="none"/>
+            </g>
+          </svg>
+
+          <div class="mailbox-hotspot" onclick="openLetterModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E84E4E" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <div>
+              <div class="mailbox-text">小屋信箱</div>
+              <div class="mailbox-sub" id="mailbox-sub">暂无新回信</div>
+            </div>
+            <span class="dot-pulse" id="mailbox-dot"></span>
+          </div>
+
+          <div class="garden-dock">
+            <div class="dock-item" onclick="toast('做完日行一善小忙即可为花浇水')">
+              <div class="dock-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8A57" stroke-width="2"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+              </div>
+              <span class="dock-label">种花</span>
+            </div>
+            <div class="dock-item" onclick="toast('好友互访与送花')">
+              <div class="dock-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8A57" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <span class="dock-label">朋友</span>
+            </div>
+            <div class="dock-item" onclick="toast('领养小猫可陪伴做爱心餐')">
+              <div class="dock-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4D8A57" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+              </div>
+              <span class="dock-label">宠物</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 4. 我的（还原参考图并打通微任务数据） ============ -->
+      <div class="page" id="page-mine">
+        <div class="mine-top">
+          <div class="mine-profile">
+            <div class="mine-user">
+              <div class="mine-ava">
+                <svg width="46" height="46" viewBox="0 0 60 60">
+                  <circle cx="30" cy="34" r="18" fill="#FFE6EB"/>
+                  <path d="M22 18 L25 11 L29 17 M31 17 L35 11 L38 18" fill="#F4A4B8"/>
+                  <circle cx="24" cy="32" r="2" fill="#333"/><circle cx="36" cy="32" r="2" fill="#333"/>
+                  <ellipse cx="20" cy="36" rx="2.5" ry="1.5" fill="#FF9EB5"/><ellipse cx="40" cy="36" rx="2.5" ry="1.5" fill="#FF9EB5"/>
+                  <path d="M27 36 Q30 39 33 36" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <div class="mine-name">momo</div>
+                <div class="mine-tags">
+                  <span class="mine-tag">LV 15</span>
+                  <span class="mine-tag">累计做好事<span id="mine-streak">3</span>天</span>
+                </div>
+              </div>
+            </div>
+            <!-- 右上角信封同步回信 -->
+            <div class="mine-mail-btn" onclick="openLetterModal()">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E3535" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span class="tab-dot" id="mine-mail-dot" style="top:3px; right:3px;"></span>
+            </div>
+          </div>
+
+          <div class="mine-stats-grid">
+            <div class="mine-stat-card" onclick="toast('捐款记录明细')">
+              <div>
+                <div class="ms-label">捐款</div>
+                <div class="ms-val" id="mine-money">1000.00<small>元</small></div>
+              </div>
+              <div class="ms-icon" style="background:#FFF1F1;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E84E4E" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 10.5c1.2-1.5 3.5-1 3.5.8 0 1.8-3.5 4.2-3.5 4.2s-3.5-2.4-3.5-4.2c0-1.8 2.3-2.3 3.5-.8Z"/></svg>
+              </div>
+            </div>
+
+            <div class="mine-stat-card" onclick="enterWeRun()">
+              <div>
+                <div class="ms-label">捐步</div>
+                <div class="ms-val" id="mine-steps">8323<small>步</small></div>
+              </div>
+              <div class="ms-icon" style="background:#ECF9F1;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#18A957" stroke-width="2"><path d="M4 16l4.5-4.5 3 3L19 7"/></svg>
+              </div>
+            </div>
+
+            <div class="mine-stat-card" onclick="switchTab('daily')">
+              <div>
+                <div class="ms-label">三分钟小忙</div>
+                <div class="ms-val" id="mine-tasks">1<small>次</small></div>
+              </div>
+              <div class="ms-icon" style="background:#FFF6EB;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F08C2E" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+            </div>
+
+            <div class="mine-stat-card" onclick="toast('全部公益参与记录')">
+              <div>
+                <div class="ms-label">全部记录</div>
+                <div class="ms-val" id="mine-all">4<small>件</small></div>
+              </div>
+              <div class="ms-icon" style="background:#EEF6FF;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mine-menu">
+          <div class="mine-menu-row" onclick="toast('查看已获得的公益勋章')">
+            <div class="mine-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646A73" stroke-width="1.8"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>勋章</span>
+            </div>
+            <div class="mine-menu-right">
+              <span class="medal-mini" style="background:#EE6B6B;">1st</span>
+              <span class="medal-mini" style="background:#61A5E8;">1K</span>
+              <span class="medal-mini" style="background:#7EC982;">3d</span>
+              <span>›</span>
+            </div>
+          </div>
+          <div class="mine-menu-row" onclick="toast('查看电子公益证书')">
+            <div class="mine-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646A73" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M10 14l-1 5 3-1.5L15 19l-1-5"/></svg>
+              <span>证书</span>
+            </div>
+            <div class="mine-menu-right"><span>›</span></div>
+          </div>
+          <div class="mine-menu-row" onclick="toast('开具公益捐赠票据')">
+            <div class="mine-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646A73" stroke-width="1.8"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2-3-2z"/><path d="M8 8h8M8 12h8"/></svg>
+              <span>票据</span>
+            </div>
+            <div class="mine-menu-right"><span>›</span></div>
+          </div>
+          <div class="mine-menu-row" onclick="toast('查看机构寄出的公益回礼')">
+            <div class="mine-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646A73" stroke-width="1.8"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/></svg>
+              <span>回礼</span>
+            </div>
+            <div class="mine-menu-right"><span>›</span></div>
+          </div>
+        </div>
+
+        <div class="mine-menu">
+          <div class="mine-menu-row" onclick="toast('通知提醒与微信运动授权设置')">
+            <div class="mine-menu-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646A73" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>设置</span>
+            </div>
+            <div class="mine-menu-right"><span>›</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 5. 微信运动排行榜（仅最右端爱心变成小红花） ============ -->
+      <div class="page" id="page-werun" style="background:#fff;">
+        <div class="werun-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; opacity:0.85;">
+            <span>好友运动排行榜</span>
+            <span style="cursor:pointer; text-decoration:underline;" onclick="enterMiniProgram()">前往腾讯公益 ›</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="wr-ava" style="width:30px; height:30px; background:#E6A23C; font-size:13px;">陈</div>
+            <span style="font-size:13px;"><strong>陈默</strong> 占领了封面</span>
+          </div>
+        </div>
+
+        <!-- 我的行 -->
+        <div class="werun-mine">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="wr-ava" style="background:#EB7A92;">m</div>
+            <div>
+              <div class="wr-name">momo</div>
+              <div style="font-size:12px; color:var(--text-3); margin-top:2px;" id="wr-my-desc">第 2 名 · 今日步数未捐出</div>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="wr-steps" style="margin-right:0;">8,420</div>
+            <div class="wr-right-btn" id="wr-top-icon" onclick="handleMyRightIcon()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B5BD" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span class="wr-count">5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 好友列表：昵称干干净净，仅最右端爱心变成小红花 -->
+        <div>
+          <div class="werun-row">
+            <div class="wr-rank">1</div>
+            <div class="wr-ava" style="background:#E6A23C;">陈</div>
+            <div class="wr-mid"><div class="wr-name">陈默</div></div>
+            <div class="wr-steps">12,305</div>
+            <div class="wr-right-btn" onclick="openWeRunSheet('陈默','12,305',14)" title="已捐步，点击查看">
+              <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="6" r="4" fill="#E84E4E"/><circle cx="18" cy="10" r="4" fill="#E84E4E"/><circle cx="16" cy="17" r="4" fill="#E84E4E"/><circle cx="8" cy="17" r="4" fill="#E84E4E"/><circle cx="6" cy="10" r="4" fill="#E84E4E"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+              <span class="wr-count">18</span>
+            </div>
+          </div>
+
+          <div class="werun-row" style="background:#FAFAFA;">
+            <div class="wr-rank">2</div>
+            <div class="wr-ava" style="background:#EB7A92;">m</div>
+            <div class="wr-mid">
+              <div class="wr-name">momo</div>
+              <div id="wr-row-hint" style="font-size:11px; color:var(--text-3); margin-top:2px;">
+                <span style="color:var(--red); cursor:pointer;" onclick="enterMiniProgram(); switchTab('daily');">去日行一善捐步，右侧爱心变小红花 ›</span>
+              </div>
+            </div>
+            <div class="wr-steps">8,420</div>
+            <div class="wr-right-btn" id="wr-right-icon" onclick="handleMyRightIcon()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B5BD" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span class="wr-count">5</span>
+            </div>
+          </div>
+
+          <div class="werun-row">
+            <div class="wr-rank">3</div>
+            <div class="wr-ava" style="background:#5C7CFA;">林</div>
+            <div class="wr-mid"><div class="wr-name">林小雨</div></div>
+            <div class="wr-steps low">7,810</div>
+            <div class="wr-right-btn" onclick="toast('已为林小雨点赞')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0B5BD" stroke-width="1.8"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span class="wr-count">3</span>
+            </div>
+          </div>
+
+          <div class="werun-row">
+            <div class="wr-rank">4</div>
+            <div class="wr-ava" style="background:#20C997;">张</div>
+            <div class="wr-mid"><div class="wr-name">张伟</div></div>
+            <div class="wr-steps low">6,150</div>
+            <div class="wr-right-btn" onclick="openWeRunSheet('张伟','6,150',6)" title="已捐步，点击查看">
+              <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="6" r="4" fill="#E84E4E"/><circle cx="18" cy="10" r="4" fill="#E84E4E"/><circle cx="16" cy="17" r="4" fill="#E84E4E"/><circle cx="8" cy="17" r="4" fill="#E84E4E"/><circle cx="6" cy="10" r="4" fill="#E84E4E"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+              <span class="wr-count">9</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 底部四栏 TabBar（首页 / 日行一善 / 花园 / 我的） -->
+    <div class="tabbar" id="tabbar">
+      <div class="tab active" id="tab-home" onclick="switchTab('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10l-9-7z"/></svg>
+        <span>首页</span>
+      </div>
+      <div class="tab" id="tab-daily" onclick="switchTab('daily')">
+        <span class="tab-dot" id="dot-daily"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+        <span>日行一善</span>
+      </div>
+      <div class="tab" id="tab-garden" onclick="switchTab('garden')">
+        <span class="tab-dot" id="dot-garden"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></svg>
+        <span>花园</span>
+      </div>
+      <div class="tab" id="tab-mine" onclick="switchTab('mine')">
+        <span class="tab-dot" id="dot-mine"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="10" r="1" fill="currentColor"/><circle cx="14.5" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/></svg>
+        <span>我的</span>
+      </div>
+    </div>
+
+    <!-- 弹窗层 -->
+    <div class="modal-mask" id="modal-mask" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box" id="modal-box"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      flowers: 2,
+      streak: 3,
+      money: 1000,
+      totalSteps: 8323,
+      smallTasks: 1,
+      allRecords: 4,
+      todayDone: false,
+      doneShot: false,
+      doneOcr: false,
+      doneStep: false,
+      doneWild: false,
+      letterReady: false,
+      ocrFixes: { a: false, b: false }
+    };
+
+    const flowerSvg = `<svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="6" r="4" fill="#E84E4E"/><circle cx="18" cy="10" r="4" fill="#E84E4E"/><circle cx="16" cy="17" r="4" fill="#E84E4E"/><circle cx="8" cy="17" r="4" fill="#E84E4E"/><circle cx="6" cy="10" r="4" fill="#E84E4E"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>`;
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-box').innerHTML = html;
+      document.getElementById('modal-mask').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-mask').classList.remove('show');
+    }
+
+    function syncStats() {
+      document.getElementById('flower-num').innerText = state.flowers;
+      document.getElementById('flower-garden').innerText = state.flowers;
+      document.getElementById('streak-num').innerText = state.streak;
+      document.getElementById('mine-streak').innerText = state.streak;
+      document.getElementById('mine-money').innerHTML = `${state.money.toFixed(2)}<small>元</small>`;
+      document.getElementById('mine-steps').innerHTML = `${state.totalSteps}<small>步</small>`;
+      document.getElementById('mine-tasks').innerHTML = `${state.smallTasks}<small>次</small>`;
+      document.getElementById('mine-all').innerHTML = `${state.allRecords}<small>件</small>`;
+    }
+
+    function addFlower(n) {
+      state.flowers += n;
+      if (!state.todayDone && n > 0) {
+        state.todayDone = true;
+        state.streak += 1;
+      }
+      syncStats();
+    }
+
+    function enterMiniProgram() {
+      document.getElementById('sw-app').classList.add('active');
+      document.getElementById('sw-werun').classList.remove('active');
+      document.getElementById('tabbar').style.display = 'flex';
+      switchTab('home');
+    }
+
+    function enterWeRun() {
+      document.getElementById('sw-werun').classList.add('active');
+      document.getElementById('sw-app').classList.remove('active');
+      document.getElementById('tabbar').style.display = 'none';
+
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-werun').classList.add('active');
+
+      document.getElementById('status-bar').style.background = '#2C3E50';
+      document.getElementById('status-bar').style.color = '#fff';
+      document.getElementById('nav-bar').style.background = '#2C3E50';
+      document.getElementById('nav-bar').style.color = '#fff';
+      document.getElementById('nav-title').innerHTML = `<span style="cursor:pointer" onclick="enterMiniProgram()">‹</span><span>微信运动</span>`;
+      document.getElementById('scroll-area').scrollTop = 0;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + tab).classList.add('active');
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+
+      const sb = document.getElementById('status-bar');
+      const nb = document.getElementById('nav-bar');
+      const nt = document.getElementById('nav-title');
+
+      if (tab === 'home') {
+        sb.style.background = '#F8DFDF'; sb.style.color = '#1F2329';
+        nb.style.background = '#F8DFDF'; nb.style.color = '#1F2329';
+        nt.innerHTML = '<span>腾讯公益</span>';
+      } else if (tab === 'daily') {
+        sb.style.background = '#F8DFDF'; sb.style.color = '#1F2329';
+        nb.style.background = '#F8DFDF'; nb.style.color = '#1F2329';
+        nt.innerHTML = '<span>日行一善</span>';
+        document.getElementById('dot-daily').classList.remove('show');
+      } else if (tab === 'garden') {
+        sb.style.background = '#DDF0DB'; sb.style.color = '#1F2329';
+        nb.style.background = '#DDF0DB'; nb.style.color = '#1F2329';
+        nt.innerHTML = '<span>花园</span>';
+        document.getElementById('dot-garden').classList.remove('show');
+      } else if (tab === 'mine') {
+        sb.style.background = '#F6CECE'; sb.style.color = '#1F2329';
+        nb.style.background = '#F6CECE'; nb.style.color = '#1F2329';
+        nt.innerHTML = '<span>我的</span>';
+        document.getElementById('dot-mine').classList.remove('show');
+      }
+      document.getElementById('scroll-area').scrollTop = 0;
+    }
+
+    function openProjectDetail(type) {
+      if (type === 'elder') {
+        openModal(`
+          <div class="modal-top"><div class="modal-h">银龄手机课堂计划</div><button class="close-x" onclick="closeModal()">✕</button></div>
+          <p style="font-size:13px; color:#646A73; line-height:1.6; margin-bottom:14px;">
+            帮助社区公益老师印制大字版智能手机讲义，让独居长辈学会用微信联系家人、挂号和防诈骗。
+          </p>
+          <div style="background:#FDF1F1; border-radius:12px; padding:12px; margin-bottom:14px;">
+            <div style="font-size:12px; font-weight:600; color:#E84E4E; margin-bottom:4px;">暂不捐款，也可以帮机构一个小忙</div>
+            <div style="font-size:12px; color:#4E5969;">该社区正好缺你手上 iPhone 15 Pro 的“调大字体”设置截图，花2分钟一样能帮到他们。</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-sub" style="flex:1;" onclick="donateOneYuan('银龄手机课堂')">捐1元支持</button>
+            <button class="btn-main" style="flex:1;" onclick="closeModal(); switchTab('daily'); openScreenshotModal();">花2分钟去补图</button>
+          </div>
+        `);
+      } else if (type === 'blind') {
+        openModal(`
+          <div class="modal-top"><div class="modal-h">视障儿童有声阅读</div><button class="close-x" onclick="closeModal()">✕</button></div>
+          <p style="font-size:13px; color:#646A73; line-height:1.6; margin-bottom:14px;">
+            将纸质图书扫描制作成无障碍有声读物。目前仍有大量OCR识别错字需要人工核对。
+          </p>
+          <div class="btn-row">
+            <button class="btn-sub" style="flex:1;" onclick="donateOneYuan('视障有声阅读')">捐1元支持</button>
+            <button class="btn-main" style="flex:1;" onclick="closeModal(); switchTab('daily'); openOcrModal();">花1分钟去校对</button>
+          </div>
+        `);
+      } else {
+        openModal(`
+          <div class="modal-top"><div class="modal-h">${type === 'girls' ? '送乡村女童生理用品' : '每3元让流浪猫狗吃饱'}</div><button class="close-x" onclick="closeModal()">✕</button></div>
+          <p style="font-size:13px; color:#646A73; line-height:1.6; margin-bottom:14px;">
+            已完成项目公示与善款透明追踪。你可以随手捐出一份心意，或捐完后顺手参与三分钟微公益。
+          </p>
+          <button class="btn-main" style="width:100%;" onclick="donateOneYuan('首页公益项目')">捐 1 元献出心意</button>
+        `);
+      }
+    }
+
+    function donateOneYuan(name) {
+      state.money += 1;
+      state.allRecords += 1;
+      addFlower(1);
+      openModal(`
+        <div style="text-align:center; padding:8px 0;">
+          <div style="margin-bottom:8px;">${flowerSvg.replace('width="16" height="16"', 'width="38" height="38"')}</div>
+          <div style="font-size:16px; font-weight:700; margin-bottom:6px;">感谢你的 1 元善款</div>
+          <p style="font-size:12.5px; color:#646A73; line-height:1.6; margin-bottom:16px;">
+            已支持「${name}」。如果此刻还有两分钟，要不要去「日行一善」顺手再帮一线机构校对一段话？
+          </p>
+          <div class="btn-row">
+            <button class="btn-sub" style="flex:1;" onclick="closeModal()">先不了</button>
+            <button class="btn-main" style="flex:1;" onclick="closeModal(); switchTab('daily');">顺手再帮2分钟</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function filterTopic(topic, btn) {
+      document.querySelectorAll('.t-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('[data-topic]').forEach(el => {
+        el.style.display = (topic === 'all' || el.dataset.topic === topic) ? '' : 'none';
+      });
+    }
+
+    function openScreenshotModal() {
+      if (state.doneShot) { toast('该机型截图今天已经提交过了'); return; }
+      openModal(`
+        <div class="modal-top"><div class="modal-h">补一张“调大字体”设置截图</div><button class="close-x" onclick="closeModal()">✕</button></div>
+        <p style="font-size:12.5px; color:#646A73; line-height:1.5; margin-bottom:10px;">
+          请前往系统「设置 → 显示与亮度 → 文字大小」截取一张包含滑块的截图。银龄社区老师将用于《大字版讲义》第3页。
+        </p>
+        <div style="background:#F2F2F7; border-radius:12px; padding:12px; margin-bottom:14px;">
+          <div style="font-size:11px; color:#8F959E; margin-bottom:8px;">已选截图预览（iPhone 15 Pro）：</div>
+          <div style="background:#fff; border-radius:8px; padding:10px 12px; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:12px;">A</span>
+            <div style="flex:1; height:3px; background:#E5E5EA; border-radius:2px; position:relative;">
+              <div style="width:72%; height:100%; background:#007AFF;"></div>
+              <div style="width:16px; height:16px; background:#fff; border:1px solid #ccc; border-radius:50%; position:absolute; top:-6px; left:68%;"></div>
+            </div>
+            <span style="font-size:18px; font-weight:700;">A</span>
+          </div>
+        </div>
+        <button class="btn-main" style="width:100%;" onclick="submitScreenshot()">提交截图</button>
+      `);
+    }
+
+    function submitScreenshot() {
+      state.doneShot = true;
+      state.smallTasks += 1;
+      state.allRecords += 1;
+      addFlower(1);
+      const btn = document.getElementById('btn-shot');
+      btn.innerText = '已提交，等待验收';
+      btn.classList.add('done');
+
+      openModal(`
+        <div style="text-align:center; padding:8px 0;">
+          <div style="margin-bottom:8px;">${flowerSvg.replace('width="16" height="16"', 'width="36" height="36"')}</div>
+          <div style="font-size:16px; font-weight:700; margin-bottom:8px;">截图已提交 · +1 小红花</div>
+          <p style="font-size:12.5px; color:#646A73; line-height:1.6; margin-bottom:16px;">
+            已进入银龄社区核验队列，预计用于下周手机课讲义第3页。<br>
+            讲义印好后，<strong>花园小屋旁</strong>、<strong>好事日历</strong>及<strong>我的信箱</strong>都会收到同一封回信。
+          </p>
+          <button class="btn-main" style="width:100%;" onclick="closeModal()">知道了</button>
+        </div>
+      `);
+
+      setTimeout(() => {
+        state.letterReady = true;
+        document.getElementById('cal-letter-btn').classList.add('unread');
+        document.getElementById('cal-letter-text').innerText = '收到 1 封新回信';
+        document.getElementById('mailbox-sub').innerText = '有1封新回信';
+        document.getElementById('mailbox-dot').classList.add('show');
+        document.getElementById('mine-mail-dot').classList.add('show');
+        document.getElementById('dot-garden').classList.add('show');
+        document.getElementById('dot-mine').classList.add('show');
+        if (!document.getElementById('page-daily').classList.contains('active')) {
+          document.getElementById('dot-daily').classList.add('show');
+        }
+        toast('社区老师发来了一封新回信');
+      }, 1500);
+    }
+
+    function openLetterModal() {
+      if (!state.letterReady) {
+        toast('完成一次小忙并待机构验收后，就会在这里收到回信');
+        return;
+      }
+      document.getElementById('mailbox-dot').classList.remove('show');
+      document.getElementById('mine-mail-dot').classList.remove('show');
+      openModal(`
+        <div class="modal-top"><div class="modal-h">来自银龄社区的回信</div><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div style="font-size:12px; color:#8F959E; margin-bottom:10px;">银龄社区服务中心 · 讲义已印制完成</div>
+        <div style="font-size:15px; font-weight:700; line-height:1.45; margin-bottom:10px;">
+          “你截的那一步用在了第 3 页，看看长辈上课时拿到的版本。”
+        </div>
+        <div style="background:#F7F8FA; border-radius:12px; padding:12px; margin-bottom:12px;">
+          <svg viewBox="0 0 300 108" width="100%" style="background:#FFFDF9; border:1px solid #EAE4D7; border-radius:8px;">
+            <rect x="12" y="12" width="124" height="84" rx="5" fill="#fff" stroke="#DCD5C7"/>
+            <text x="20" y="29" font-size="9.5" font-weight="bold" fill="#E84E4E">第3页：微信调大字体</text>
+            <rect x="20" y="36" width="108" height="28" rx="4" fill="#F2F2F7"/>
+            <text x="26" y="53" font-size="8.5" fill="#333">A ────●── A</text>
+            <text x="20" y="80" font-size="8" fill="#666">① 点设置 → ② 显示与亮度</text>
+            <circle cx="195" cy="44" r="13" fill="#FFE0BD"/>
+            <path d="M182 40 Q195 26 208 40" fill="#DCDCDC"/>
+            <rect x="177" y="59" width="36" height="34" rx="7" fill="#74C0FC"/>
+            <circle cx="248" cy="48" r="12" fill="#FAD7B8"/>
+            <path d="M236 44 Q248 31 260 44" fill="#C8C8C8"/>
+            <rect x="232" y="62" width="32" height="31" rx="7" fill="#FFA8A8"/>
+            <text x="155" y="102" font-size="8" fill="#8F959E">课后实拍：18位长辈已领用大字讲义</text>
+          </svg>
+        </div>
+        <p style="font-size:12.5px; color:#646A73; line-height:1.6; margin-bottom:14px;">
+          以前没有苹果机截图只能口头比划，今天用第3页图文，张奶奶3分钟就自己调好了字体。谢谢你的2分钟。
+        </p>
+        <button class="btn-main" style="width:100%;" onclick="closeModal()">收下这份回信</button>
+      `);
+    }
+
+    function openRelayModal() {
+      openModal(`
+        <div class="modal-top"><div class="modal-h">转发群接力 / 看看别的忙</div><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div style="background:#F7F8FA; border-radius:12px; padding:12px; margin-bottom:14px;">
+          <div style="font-size:13px; font-weight:600; margin-bottom:4px;">“群里有朋友用华为或OPPO吗？社区老人手机课正缺2张设置截图”</div>
+          <div style="font-size:11.5px; color:#646A73;">花2分钟截张图，即可印进下周大字版讲义。</div>
+        </div>
+        <button class="btn-main" style="width:100%;" onclick="closeModal(); toast('已生成群接力卡片');">发给微信群好友搭把手</button>
+      `);
+    }
+
+    function openOcrModal() {
+      if (state.doneOcr) { toast('这段文字已完成校对'); return; }
+      state.ocrFixes = { a: false, b: false };
+      openModal(`
+        <div class="modal-top"><div class="modal-h">视障阅读文本纠错（1分钟）</div><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div style="background:#FAF8F3; border:1px solid #EAE4D7; border-radius:10px; padding:12px; font-size:13.5px; line-height:1.7; margin-bottom:10px;">
+          <div style="font-size:10.5px; color:#8A6D3B; margin-bottom:4px;">扫描原稿：</div>
+          春风吹过江南的<strong>田野</strong>，老槐树下的<strong>石凳</strong>上坐着一位老人。
+        </div>
+        <div style="background:#F7F8FA; border-radius:10px; padding:12px; font-size:13.5px; line-height:1.7; margin-bottom:14px;">
+          <div style="font-size:10.5px; color:#646A73; margin-bottom:4px;">请点击修正2处标红错字：</div>
+          春风吹过江南的<span class="typo-chip" id="tc1" onclick="fixOcr('a','tc1','田野')">田里</span>，老槐树下的<span class="typo-chip" id="tc2" onclick="fixOcr('b','tc2','石凳')">石登</span>上坐着一位老人。
+        </div>
+        <button class="btn-main" style="width:100%;" onclick="submitOcr()">提交校对</button>
+      `);
+    }
+
+    function fixOcr(k, id, word) {
+      state.ocrFixes[k] = true;
+      const el = document.getElementById(id);
+      el.innerText = word;
+      el.classList.add('ok');
+    }
+
+    function submitOcr() {
+      if (!state.ocrFixes.a || !state.ocrFixes.b) {
+        toast('请先点击修正两处标红错字');
+        return;
+      }
+      state.doneOcr = true;
+      state.smallTasks += 1;
+      state.allRecords += 1;
+      addFlower(1);
+      const b = document.getElementById('btn-ocr');
+      b.innerText = '已校对';
+      b.classList.add('done');
+      closeModal();
+      toast('校对已提交，3人确认一致后将更新至有声书库 (+1花)');
+    }
+
+    function donateSteps() {
+      if (state.doneStep) {
+        enterWeRun();
+        return;
+      }
+      state.doneStep = true;
+      state.totalSteps += 8420;
+      state.allRecords += 1;
+      addFlower(1);
+      const b = document.getElementById('btn-step');
+      b.innerText = '去微信运动看';
+      b.classList.add('done');
+
+      // 仅把微信运动最右端的爱心换成小红花（昵称旁干干净净不加花）
+      document.getElementById('wr-my-desc').innerText = '第 2 名 · 今日步数已支持乡村体育包';
+      document.getElementById('wr-row-hint').innerHTML = '<span style="color:#07C160;">已捐步，右侧爱心已变成小红花</span>';
+      document.getElementById('wr-top-icon').innerHTML = `${flowerSvg}<span class="wr-count">5</span>`;
+      document.getElementById('wr-right-icon').innerHTML = `${flowerSvg}<span class="wr-count">5</span>`;
+
+      openModal(`
+        <div style="text-align:center; padding:8px 0;">
+          <div style="margin-bottom:8px;">${flowerSvg.replace('width="16" height="16"', 'width="36" height="36"')}</div>
+          <div style="font-size:16px; font-weight:700; margin-bottom:8px;">8,420 步捐出成功 · +1 小红花</div>
+          <p style="font-size:12.5px; color:#646A73; line-height:1.6; margin-bottom:16px;">
+            今日步数已匹配乡村儿童体育包1根跳绳。<br>同时，你在<strong>微信运动排行榜</strong>右侧的爱心已变成小红花。
+          </p>
+          <div class="btn-row">
+            <button class="btn-sub" style="flex:1;" onclick="closeModal()">留在这里</button>
+            <button class="btn-main" style="flex:1; background:#07C160;" onclick="closeModal(); enterWeRun();">去微信运动看看</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function handleMyRightIcon() {
+      if (state.doneStep) {
+        openWeRunSheet('momo', '8,420', state.streak);
+      } else {
+        toast('捐出今日步数后，右侧爱心会变成小红花');
+      }
+    }
+
+    function openWeRunSheet(name, steps, days) {
+      openModal(`
+        <div class="modal-top">
+          <div class="modal-h" style="display:flex; align-items:center; gap:8px;">${flowerSvg} <span>${name} 的小红花</span></div>
+          <button class="close-x" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:13px; color:#4E5969; line-height:1.6; margin-bottom:14px;">
+          ${name} 今天用 <strong>${steps} 步</strong> 支持了「乡村儿童体育包」，已在腾讯公益连续做好事 <strong>${days} 天</strong>。
+        </p>
+        <button class="btn-main" style="width:100%;" onclick="closeModal(); enterMiniProgram(); switchTab('daily');">我也要去捐步 / 做三分钟公益</button>
+      `);
+    }
+
+    function openWildlifeModal() {
+      if (state.doneWild) { toast('今日标注已完成'); return; }
+      openModal(`
+        <div class="modal-top"><div class="modal-h">红外相机影像标注（30秒）</div><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div style="background:#1A2620; border-radius:12px; padding:14px; margin-bottom:12px; text-align:center;">
+          <svg viewBox="0 0 260 96" width="100%">
+            <text x="8" y="16" font-size="9" fill="#6F9A82">CAM-042 · 02:14 AM</text>
+            <path d="M90 74 Q100 50 124 50 L156 54 Q170 56 175 72 L168 78 L162 66 L132 66 L124 78 L116 78 L120 64 L98 66 Z" fill="#C4D8CC"/>
+            <circle cx="172" cy="52" r="8" fill="#C4D8CC"/>
+            <path d="M90 60 Q62 56 56 76" stroke="#C4D8CC" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+          <button class="btn-sub" onclick="finishWild(true)">雪豹</button>
+          <button class="btn-sub" onclick="finishWild(false)">赤狐</button>
+          <button class="btn-sub" onclick="finishWild(false)">空拍误触</button>
+        </div>
+      `);
+    }
+
+    function finishWild(ok) {
+      if (!ok) { toast('再看看它粗长的尾巴哦'); return; }
+      state.doneWild = true;
+      state.smallTasks += 1;
+      state.allRecords += 1;
+      addFlower(1);
+      const b = document.getElementById('btn-wild');
+      b.innerText = '已标记';
+      b.classList.add('done');
+      closeModal();
+      toast('标注准确（雪豹）+1 小红花');
+    }
+
+    function openShopModal() {
+      openModal(`
+        <div class="modal-top"><div class="modal-h">花花小铺</div><button class="close-x" onclick="closeModal()">✕</button></div>
+        <div style="font-size:12.5px; color:#646A73; margin-bottom:12px;">当前拥有：<strong>${state.flowers} 朵小红花</strong></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div style="background:#FFF9F3; border:1px solid #F6DEC5; border-radius:12px; padding:12px; text-align:center;">
+            <div style="font-size:14px; font-weight:600; margin-bottom:4px;">捐鸡蛋</div>
+            <div style="font-size:11px; color:#8F959E; margin-bottom:10px;">10 朵小红花</div>
+            <button class="btn-main" style="padding:6px 12px; font-size:12px;" onclick="toast(state.flowers>=10?'兑换成功！':'小红花还不够10朵哦')">兑换</button>
+          </div>
+          <div style="background:#F7F8FA; border:1px solid #E5E7EB; border-radius:12px; padding:12px; text-align:center;">
+            <div style="font-size:14px; font-weight:600; margin-bottom:4px;">微信状态·小红花</div>
+            <div style="font-size:11px; color:#8F959E; margin-bottom:10px;">2 朵小红花</div>
+            <button class="btn-sub" style="padding:6px 12px; font-size:12px;" onclick="if(state.flowers>=2){addFlower(-2);closeModal();toast('已点亮微信状态小红花');}">点亮</button>
+          </div>
+        </div>
+      `);
+    }
+  </script>
+</body>
+</html>
